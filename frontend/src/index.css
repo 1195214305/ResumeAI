@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-200;
+  }
+
+  body {
+    @apply bg-white text-dark-900;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-400;
+  }
+
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg
+           transition-all duration-200 shadow-sm hover:shadow-md
+           active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white hover:bg-dark-50 text-dark-700 font-medium rounded-lg
+           transition-all duration-200 border border-dark-200 hover:border-dark-300;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-dark-600 hover:text-dark-900 hover:bg-dark-100 rounded-lg transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-dark-200 shadow-sm;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-md hover:border-dark-300 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-dark-200 rounded-lg
+           text-dark-900 placeholder-dark-400
+           focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+           transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-dark-900;
+  }
+
+  .section-desc {
+    @apply text-dark-500 mt-2;
+  }
+
+  /* 评分条 */
+  .score-bar {
+    @apply h-2 rounded-full bg-dark-100 overflow-hidden;
+  }
+
+  .score-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  .score-excellent {
+    @apply bg-success-500;
+  }
+
+  .score-good {
+    @apply bg-primary-500;
+  }
+
+  .score-warning {
+    @apply bg-warning-500;
+  }
+
+  .score-poor {
+    @apply bg-error-500;
+  }
+
+  /* 标签 */
+  .tag {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .tag-success {
+    @apply tag bg-success-50 text-success-600;
+  }
+
+  .tag-warning {
+    @apply tag bg-warning-50 text-warning-600;
+  }
+
+  .tag-error {
+    @apply tag bg-error-50 text-error-600;
+  }
+
+  .tag-info {
+    @apply tag bg-primary-50 text-primary-600;
+  }
+}
+
+/* 上传区域动画 */
+.upload-zone {
+  @apply relative border-2 border-dashed rounded-xl p-12 text-center transition-all duration-200;
+}
+
+.upload-zone.dragging {
+  @apply border-primary-500 bg-primary-50;
+}
+
+/* 分析结果动画 */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+/* 打字机效果 */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 2s steps(40, end);
+}
+
+/* 渐变背景 */
+.gradient-bg {
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #f0fdf4 100%);
+}
+
+/* 网格背景 */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
